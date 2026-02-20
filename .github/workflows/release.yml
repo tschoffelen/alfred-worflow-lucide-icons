@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: yarn install --frozen-lockfile
+
+      - name: Package .alfredworkflow
+        run: |
+          zip -r Lucide-Icons.alfredworkflow \
+            info.plist \
+            search.js \
+            build.js \
+            package.json \
+            node_modules \
+            icons-light \
+            icons-dark
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest
+          files: Lucide-Icons.alfredworkflow
+          make_latest: true
