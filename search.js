@@ -36,9 +36,13 @@ const items = matches.slice(0, 50).map((name) => {
     uid: name,
     title: name,
     subtitle: iconTags.length ? iconTags.join(", ") : "No tags",
-    arg: svgContent,
+    arg: name,
     icon: { path: path.join(previewDir, `${name}.svg`) },
     mods: {
+      shift: {
+        subtitle: "Copy SVG to clipboard",
+        arg: svgContent,
+      },
       cmd: {
         subtitle: `Open ${name} on lucide.dev`,
         arg: `https://lucide.dev/icons/${name}`,
