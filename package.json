@@ -2,6 +2,10 @@
   "name": "alfred-workflow-lucide-icons",
   "version": "1.0.0",
   "description": "Search Lucide icons in Alfred",
+  "scripts": {
+    "postinstall": "node build.js",
+    "prepare": "node build.js"
+  },
   "dependencies": {
     "lucide-static": "^0.575.0",
     "run-node": "^3.0.0"
