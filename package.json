@@ -1,0 +1,9 @@
+{
+  "name": "alfred-workflow-lucide-icons",
+  "version": "1.0.0",
+  "description": "Search Lucide icons in Alfred",
+  "dependencies": {
+    "lucide-static": "^0.575.0",
+    "run-node": "^3.0.0"
+  }
+}
